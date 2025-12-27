@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Camera ESP32 - BLORFAN</title>
+
+<style>
+body{
+  background:#0F172A;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+.container{
+  margin-top:80px;
+}
+input{
+  padding:10px;
+  font-size:18px;
+  width:280px;
+}
+button{
+  padding:10px 25px;
+  font-size:18px;
+  cursor:pointer;
+}
+img{
+  margin-top:20px;
+  width:90%;
+  max-width:800px;
+  border:4px solid #00A3FF;
+  border-radius:12px;
+}
+.box{
+  background:#111827;
+  border-radius:10px;
+  padding:20px;
+  width:420px;
+  margin:auto;
+  border:2px solid #334155;
+}
+</style>
+
+<script>
+function login(){
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if(u=="admin" && p=="15101971"){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("cameraBox").style.display="block";
+  } else {
+    alert("Accès refusé !");
+  }
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>📷 Camera ESP32 - Dr BLORFAN</h1>
+<p>Accès sécurisé</p>
+
+<div id="loginBox" class="box">
+  <h2>Authentification requise</h2>
+  <input id="user" placeholder="Nom d'utilisateur"><br><br>
+  <input id="pass" type="password" placeholder="Mot de passe"><br><br>
+  <button onclick="login()">Entrer</button>
+</div>
+
+<div id="cameraBox" style="display:none">
+  <h2>Flux Vidéo ESP32</h2>
+
+  <!-- ⚠️ METTRE VOTRE IP PUBLIQUE À LA PLACE DE X.X.X.X -->
+  <img src="http://admin:15101971@192.168.1.128:50000">
+
+  <p>Si la vidéo ne s'affiche pas :</p>
+  <ul style="text-align:left; width:520px; margin:auto">
+    <li>Assurez-vous que l’ESP32 est allumé</li>
+    <li>Vérifiez que Freebox redirige bien le port 50000</li>
+    <li>Testez directement dans un navigateur :
+      <br><b>http://admin:15101971@192.168.1.128:50000</b></li>
+  </ul>
+</div>
+
+</body>
+</html>
